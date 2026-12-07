@@ -1,9 +1,10 @@
 name: Nightly data
 
 on:
-  schedule:
-    # 21:50 UTC on weekdays: 4:50 PM ET in winter, 5:50 PM ET in summer. After the close either way.
-    - cron: "50 21 * * 1-5"
+  # Schedule is off until a data source with an API key is wired in (the free
+  # no-key sources refuse requests from GitHub's servers). To turn it back on:
+  #   schedule:
+  #     - cron: "50 21 * * 1-5"   # weekdays after the US close
   workflow_dispatch:
 
 permissions:
@@ -38,7 +39,8 @@ jobs:
         run: |
           git config user.name "trading-desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data reports
+          mkdir -p data reports
+          git add -A data reports
           if git diff --cached --quiet; then
             echo "Nothing new to commit"
           else
